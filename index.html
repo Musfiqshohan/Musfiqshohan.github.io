@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Md Musfiqur Rahman | Purdue University</title>
+<meta name="description" content="Md Musfiqur Rahman, Ph.D. candidate at Purdue University working on causal machine learning: deep causal generative models, causal effect estimation, decision making under uncertainty and root cause analysis.">
+<meta name="author" content="Md Musfiqur Rahman">
+<meta property="og:title" content="Md Musfiqur Rahman">
+<meta property="og:description" content="Causal ML researcher at Purdue University. Publications at ICLR, NeurIPS, ICML and UAI.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23043361'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' fill='white' text-anchor='middle'%3EMR%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.4/css/academicons.min.css">
+<style>
+/* Colours follow the Minimal Light theme; dark versions follow the system setting. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#14161a);--ink:light-dark(#4f4f4f,#c9ccd1);--head:light-dark(#043361,#9cc3ea);
+  --link:light-dark(#2a85b8,#6bb8e6);--muted:light-dark(#8a8a8a,#8b9099);--line:light-dark(#e6e8eb,#2a2e35);
+  --chip:light-dark(#f3f5f8,#1f2329);--chipon:light-dark(#043361,#9cc3ea);--chipink:light-dark(#ffffff,#14161a);
+  --c-rca:#b5482b;--c-dec:#7a4fb0;--c-dcm:#1f5fa8;--c-disc:#0f7b7b;--c-opt:#6b7280;
+  --n-paper:#1f5fa8;--n-talk:#0f7b7b;--n-industry:#b26a00;--n-honor:#7a4fb0;--n-milestone:#4b5563}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Crimson Pro",Georgia,"Times New Roman",serif;overflow-x:clip}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+h2{font-weight:500;color:var(--head);font-size:1.6rem;margin:2.2rem 0 .7rem;line-height:1.15}
+b,strong{font-weight:600}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:56px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ===================== SIDEBAR ===================== -->
+<style>
+aside{position:sticky;top:0;align-self:start;max-height:100vh;padding:48px 0 24px;text-align:center;overflow-y:auto;scrollbar-width:none}
+aside::-webkit-scrollbar{display:none}
+.avatar{width:150px;height:150px;border-radius:50%;margin:0 auto 14px;display:block;object-fit:cover;background:var(--chip);border:1px solid var(--line)}
+.initials{display:grid;place-items:center;font-size:52px;color:var(--head);font-weight:500}
+aside h1{font-weight:500;color:var(--head);font-size:1.75rem;margin:0 0 6px;line-height:1.1}
+.role{font-size:1.08rem}
+.mail{font-size:.95rem;color:var(--muted)}
+.social{display:flex;justify-content:center;gap:14px;margin:16px 0 18px;font-size:1.3rem}
+.social a{color:var(--head);display:inline-flex;align-items:center}
+.social .gs{display:block;width:1.05em;height:1.05em;background:currentColor;-webkit-mask:url(assets/img/logos/google-scholar-mask.png) center/contain no-repeat;mask:url(assets/img/logos/google-scholar-mask.png) center/contain no-repeat}
+.social a:hover{color:var(--link);text-decoration:none}
+.market{display:inline-block;margin:0 0 18px;padding:5px 12px;border-radius:999px;background:var(--chip);color:var(--head);font-size:.92rem;line-height:1.3}
+.market i{color:#2e9e5b;font-size:.6rem;vertical-align:2px;margin-right:6px}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:0}aside{position:static;height:auto;padding-top:36px}}
+</style>
+<aside>
+  <img class="avatar" src="assets/img/avatar.jpg" alt="Md Musfiqur Rahman" id="avatar">
+  <h1>Md Musfiqur Rahman</h1>
+  <div class="role">Ph.D. Candidate</div>
+  <div><a href="https://engineering.purdue.edu/ECE">Elmore Family School of ECE</a></div>
+  <div><a href="https://www.purdue.edu/">Purdue University</a></div>
+  <div class="mail">rahman89 (at) purdue.edu</div>
+  <div class="social">
+    <a href="https://scholar.google.com/citations?user=vMGENI8AAAAJ&amp;hl=en" title="Google Scholar" aria-label="Google Scholar"><span class="gs" aria-hidden="true"></span></a>
+    <a href="http://tinyurl.com/md-causal" title="CV" aria-label="CV"><i class="ai ai-cv"></i></a>
+    <a href="https://github.com/Musfiqshohan" title="GitHub" aria-label="GitHub"><i class="fab fa-github"></i></a>
+    <a href="https://www.linkedin.com/in/musfiqshohan/" title="LinkedIn" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+    <a href="https://twitter.com/musfiq_shohan" title="X (Twitter)" aria-label="X (Twitter)"><i class="fab fa-x-twitter"></i></a>
+    <a href="mailto:rahman89@purdue.edu" title="Email" aria-label="Email"><i class="fas fa-envelope"></i></a>
+  </div>
+  <div class="market"><i class="fas fa-circle"></i>On the job market, 2027</div>
+</aside>
+
+<main>
+<!-- ===================== ABOUT ===================== -->
+<style>
+main{padding:40px 0 64px}
+#about h2{margin-top:16px}
+.note{border-left:3px solid var(--head);background:var(--chip);padding:10px 14px;margin:14px 0 0;border-radius:0 6px 6px 0}
+.interests{padding-left:0;list-style:none;margin:.4rem 0 0}
+.interests li{position:relative;padding-left:20px;margin:4px 0}
+.interests li::before{content:"";position:absolute;left:2px;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--dot)}
+</style>
+<section id="about">
+  <h2>About Me</h2>
+  <p>I am a Ph.D. candidate in the Elmore Family School of Electrical and Computer Engineering at Purdue University, advised by <a href="https://www.muratkocaoglu.com/">Prof. Murat Kocaoglu</a> in the Causal ML Lab.</p>
+  <p>I work on causal ML, generative models and error attribution in LLM-based multi-agent setups, aiming to contribute towards the detection of misaligned AI behavior and the development of trustworthy AI.</p>
+  <p>I have publications at ICML, NeurIPS and ICLR, and internship experience at Amazon and Genentech. I am a regular reviewer for ICML, NeurIPS, ICLR, UAI and AAAI.</p>
+  <p class="note"><b>I am on the job market</b> for full-time Research Scientist and Applied Scientist roles, graduating in early spring 2027. My CV is <a href="http://tinyurl.com/md-causal">here</a>.</p>
+
+  <h2>Research Interests</h2>
+  <p>My research develops deep causal generative models that answer causal queries over high-dimensional data such as images, and uses them for causal effect estimation, decision making under uncertainty and root cause analysis. My current focus is root cause analysis for failures in multi-agent LLM systems.</p>
+  <ul class="interests">
+    <li style="--dot:var(--c-dcm)"><b>Deep causal generative models:</b> causal and counterfactual inference over high-dimensional data with diffusion models, GANs and pre-trained generative models.</li>
+    <li style="--dot:var(--c-rca)"><b>Root cause analysis:</b> locating faulty mechanisms in complex systems under unobserved confounding, and failure attribution in multi-agent LLM systems.</li>
+    <li style="--dot:var(--c-dec)"><b>Decision making under uncertainty:</b> causal effect bounds, partial identification and when more data can change the best decision.</li>
+  </ul>
+</section>
+
+<!-- ===================== SECTION TABS ===================== -->
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);margin:28px 0 0;padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:4px 9px;font-size:.94rem;line-height:1.3;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
+.tabs a:hover{border-color:var(--head);color:var(--head);text-decoration:none}
+.tabs a.on{background:var(--chipon);border-color:var(--chipon);color:var(--chipink)}
+</style>
+<nav class="tabs" id="tabs" aria-label="Sections">
+  <a href="#news">News</a><a href="#publications">Publications</a><a href="#experience">Industry Experience</a><a href="#talks">Talks and Tutorials</a><a href="#service">Service and Honors</a><a href="#education">Education</a>
+</nav>
+
+<!-- ===================== NEWS ===================== -->
+<style>
+#news h2{margin-top:1.4rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:4px 12px;font-size:.95rem;line-height:1.3;min-height:34px;display:inline-flex;align-items:center;gap:7px}
+.chip .sw{width:9px;height:9px;border-radius:50%;background:var(--sw)}
+.chip .ct{color:var(--muted);font-size:.85rem}
+.chip[aria-pressed=true]{background:var(--chipon);border-color:var(--chipon);color:var(--chipink)}
+.chip[aria-pressed=true] .ct{color:inherit;opacity:.75}
+.year{font-weight:600;color:var(--head);font-size:1.05rem;margin:14px 0 4px}
+.tl{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid var(--line)}
+.tl li{position:relative;margin:0 0 9px;padding-left:4px}
+.tl li::before{content:"";position:absolute;left:-25px;top:.5em;width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px var(--bg)}
+.when{font-weight:600;color:var(--head);margin-right:6px;white-space:nowrap}
+.tag{display:inline-block;font:600 .72rem/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.02em;color:#fff;background:var(--c);border-radius:4px;padding:3px 6px;margin-right:6px;vertical-align:2px}
+.hide{display:none!important}
+.more{border:0;background:none;color:var(--link);padding:6px 0;min-height:34px;font-size:1rem}
+</style>
+<section id="news">
+  <h2>News</h2>
+  <div class="chips" id="newsChips" role="group" aria-label="Filter news"></div>
+  <div id="newsList"></div>
+  <button class="more" id="newsMore" type="button"></button>
+</section>
+
+<!-- ===================== PUBLICATIONS ===================== -->
+<style>
+.pubbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:0 0 8px}
+.venues{font-size:.95rem;color:var(--muted)}
+.venues b{color:var(--head);font-weight:600}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--bg);color:var(--ink);padding:4px 12px;min-height:34px;font-size:.95rem}
+.seg button[aria-pressed=true]{background:var(--chipon);color:var(--chipink)}
+.group{margin:22px 0 6px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.group h3{margin:0;font-weight:600;font-size:1.15rem;color:var(--head);display:flex;align-items:center;gap:8px}
+.group h3 .sw{width:11px;height:11px;border-radius:3px;background:var(--c)}
+.group span{color:var(--muted);font-size:.95rem}
+.pub{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;padding:12px 0;border-top:1px solid var(--line)}
+.group+.pub{border-top:0}
+.tile{position:relative;height:96px;border-radius:6px;background:var(--c);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;line-height:1.05;box-shadow:0 1px 3px rgba(0,0,0,.15);overflow:hidden}
+.tile .v{font-weight:600;font-size:1.5rem;letter-spacing:.01em}
+.tile .y{font-size:1rem;opacity:.9}
+.tile .s{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.22);font:600 .72rem/1 system-ui,-apple-system,"Segoe UI",sans-serif;padding:5px 4px;text-align:center;letter-spacing:.02em}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}
+.tile.has-img .badge{position:absolute;top:6px;left:6px;background:var(--c);font:600 .72rem/1 system-ui,sans-serif;padding:4px 6px;border-radius:3px}
+.ptitle{font-weight:600;font-size:1.06rem;line-height:1.3;color:var(--head)}
+.ptitle a{color:inherit}
+.authors{margin-top:2px}
+.authors b{color:var(--ink);text-decoration:underline;text-underline-offset:2px;text-decoration-color:var(--line)}
+.venue{font-style:italic}
+.hl{color:#d9452b;font-weight:600;font-style:italic}
+.tldr{color:var(--muted);font-size:.98rem;margin-top:3px}
+.links{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.links a,.links button{border:1px solid var(--line);border-radius:4px;padding:1px 8px;font:500 .78rem/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);min-height:26px;display:inline-flex;align-items:center}
+.links a:hover,.links button:hover{border-color:var(--link);color:var(--link);text-decoration:none}
+.bib{position:relative;margin:8px 0 0;background:var(--chip);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font:12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre}
+.copy{position:absolute;top:6px;right:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px;font:500 .75rem/1.4 system-ui,sans-serif;padding:2px 8px}
+@media(max-width:560px){.pub{grid-template-columns:minmax(0,1fr);gap:8px}.tile{height:64px;width:150px}}
+</style>
+<section id="publications">
+  <h2>Publications</h2>
+  <div class="pubbar">
+    <div class="venues" id="venueStrip"></div>
+    <div class="seg" role="group" aria-label="Group publications by">
+      <button type="button" id="byTopic" aria-pressed="true">By topic</button><button type="button" id="byYear" aria-pressed="false">By year</button>
+    </div>
+  </div>
+  <div class="chips" id="pubChips" role="group" aria-label="Filter publications by topic"></div>
+  <div id="pubList"></div>
+</section>
+
+<!-- ===================== EXPERIENCE / TALKS / SERVICE / EDUCATION ===================== -->
+<style>
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:9px 0;border-top:1px solid var(--line)}
+.rows li:first-child{border-top:0}
+.rows .t{font-weight:600;color:var(--head)}
+.rows .d{color:var(--muted);white-space:nowrap;text-align:right}
+.rows .x{grid-column:1/-1}
+.rows li.org{grid-template-columns:100px minmax(0,1fr) auto;column-gap:16px}
+.org .logo{grid-column:1;grid-row:1/span 2;align-self:start;width:100px;height:44px;margin-top:3px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 9px}
+.org .t{grid-column:2;grid-row:1}.org .d{grid-column:3;grid-row:1}.org .x{grid-column:2/-1;grid-row:2}
+@media(max-width:560px){.rows li{grid-template-columns:minmax(0,1fr)}.rows .d{text-align:left}
+  .rows li.org{grid-template-columns:80px minmax(0,1fr)}.org .logo{width:80px;height:38px;grid-row:1/span 3}
+  .org .t{grid-column:2;grid-row:1}.org .d{grid-column:2;grid-row:2}.org .x{grid-column:2;grid-row:3}}
+footer{margin-top:48px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+</style>
+<section id="experience">
+  <h2>Industry Experience</h2>
+  <ul class="rows">
+    <li class="org"><img class="logo" src="assets/img/logos/amazon.png" alt="Amazon logo"><span class="t">Amazon, Applied Scientist Intern</span><span class="d">May - Aug 2025</span>
+      <span class="x">Pricing and Promotion. Extended a multi-horizon dose-response model to estimate the heterogeneous treatment effect of price competitiveness and promotions on future customer spend, and designed an evaluation protocol with synthetic ground-truth effects.</span></li>
+    <li class="org"><img class="logo" src="assets/img/logos/genentech.png" alt="Genentech logo"><span class="t">Genentech, Causal ML Intern</span><span class="d">May - Aug 2024</span>
+      <span class="x">Braid. Developed a counterfactual generative model that produces high-dimensional samples for unseen treatment combinations in the presence of positivity violation.</span></li>  </ul>
+</section>
+
+<section id="talks">
+  <h2>Talks and Tutorials</h2>
+  <ul class="rows">
+    <li><span class="t">Tutorial: Causal Inference with Deep Learning and Generative Models</span><span class="d">UAI 2025</span>
+      <span class="x">With Prof. Murat Kocaoglu. <a href="https://www.auai.org/uai2025/slides/Tutorial%204.pdf">Slides</a></span></li>
+    <li><span class="t">Trustworthy Machine Learning Group, University of Toronto</span><span class="d">Nov 2024</span></li>
+    <li><span class="t">Braid, Genentech</span><span class="d">Summer 2024</span></li>
+    <li><span class="t">Intuit</span><span class="d">Jan 2024</span></li>
+  </ul>
+</section>
+
+<section id="service">
+  <h2>Service and Honors</h2>
+  <ul class="rows">
+    <li><span class="t">Silver Reviewer, ICML</span><span class="d">2026</span></li>
+    <li><span class="t">Notable Reviewer, ICLR</span><span class="d">2025</span></li>
+    <li><span class="t">Top Reviewer, UAI</span><span class="d">2023</span></li>
+    <li><span class="t">Reviewer for UAI, NeurIPS, ICML, ICLR, AAAI and AISTATS</span><span class="d">65+ papers</span></li>
+    <li><span class="t">Qualcomm Innovation Fellowship, abstract proposals accepted</span><span class="d">2025 - 26</span>
+      <span class="x">Causal federated learning, and causal in-context learning.</span></li>
+    <li><span class="t">Competitive programming</span><span class="d">Codeforces Specialist</span>
+      <span class="x">About 1,240 problems solved on Codeforces, CodeChef, SPOJ, HackerRank and UVa.</span></li>
+  </ul>
+</section>
+
+<section id="education">
+  <h2>Education</h2>
+  <ul class="rows">
+    <li class="org"><img class="logo" src="assets/img/logos/purdue.png" alt="Purdue University logo"><span class="t">Ph.D., Electrical and Computer Engineering, Purdue University</span><span class="d">Aug 2021 - Early Spring 2027</span>
+      <span class="x">Advisor: Prof. Murat Kocaoglu.</span></li>
+    <li class="org"><img class="logo" src="assets/img/logos/purdue.png" alt="Purdue University logo"><span class="t">M.S., Electrical and Computer Engineering, Purdue University</span><span class="d">May 2025</span></li>
+    <li class="org"><img class="logo" src="assets/img/logos/dhaka.png" alt="University of Dhaka logo" style="padding:2px"><span class="t">B.Sc., Computer Science, University of Dhaka</span><span class="d">Jan 2016 - Dec 2019</span>
+      <span class="x">CGPA 3.82 / 4.00.</span></li>
+  </ul>
+  <footer>Last updated December 2026. Layout adapted from the <a href="https://github.com/yaoyao-liu/minimal-light">Minimal Light</a> theme.</footer>
+</section>
+</main>
+</div>
+
+<script>
+{
+/* ================================================================
+   EDIT HERE. News and publications are data: add one line or one
+   object and the page, filters and counts update themselves.
+   ================================================================ */
+
+const NEWS_CATS = {
+  paper:     {label: "Papers"},
+  talk:      {label: "Talks"},
+  industry:  {label: "Industry"},
+  honor:     {label: "Honors"},
+  milestone: {label: "Milestones"}
+};
+
+// Newest first. y = year (used for grouping), w = label shown, c = category.
+const NEWS = [
+  {y:2026, w:"Fall",   c:"paper",     t:'Two first-author papers accepted at <b>ICLR 2027</b>: <a href="#pub-rca-dcm">Beyond Conditional Independence: Root Cause Analysis with Deep Causal Models</a> and <a href="#pub-ua-dcm">Uncertainty-aware Causal Decision Making via Effect Bound Decomposition</a>.'},
+  {y:2026, w:"Summer", c:"paper",     t:'"Decomposing Epistemic Uncertainty for Causal Decision Making" selected for a <b>spotlight</b> at the Workshop on Epistemic Intelligence in Machine Learning (EIML) at ICML 2026.'},
+  {y:2026, w:"Summer", c:"milestone", t:'Attended the <b>Bloomberg/Columbia Machine Learning Summer School</b>: reinforcement learning for LLMs, agents, preference optimization, mechanistic interpretability and time-series methods.'},
+  {y:2026, w:"Spring", c:"honor",     t:'Recognized as a <b>Silver Reviewer</b> at ICML 2026.'},
+  {y:2025, w:"Summer", c:"talk",      t:'Presented the UAI 2025 tutorial <b>Causal Inference with Deep Learning and Generative Models</b> with Prof. Murat Kocaoglu. <a href="https://www.auai.org/uai2025/slides/Tutorial%204.pdf">Slides</a>'},
+  {y:2025, w:"Summer", c:"industry",  t:'Joined <b>Amazon</b> (Pricing and Promotion) as an Applied Scientist Intern.'},
+  {y:2025, w:"Spring", c:"paper",     t:'<a href="#pub-fedcm">FeDCM: Federated Learning of Deep Causal Generative Models</a> accepted at <b>UAI 2025</b>.'},
+  {y:2025, w:"Spring", c:"honor",     t:'Recognized as a <b>Notable Reviewer</b> at ICLR 2025.'},
+  {y:2025, w:"Spring", c:"milestone", t:'Received the M.S. in Electrical and Computer Engineering from Purdue University.'},
+  {y:2025, w:"Spring", c:"milestone", t:'Passed the Ph.D. preliminary examination.'},
+  {y:2024, w:"Fall",   c:"paper",     t:'<a href="#pub-id-gen">Conditional Generative Models are Sufficient to Sample from Any Causal Effect Estimand</a> accepted at <b>NeurIPS 2024</b>.'},
+  {y:2024, w:"Fall",   c:"talk",      t:'Talk at the Trustworthy Machine Learning Group, University of Toronto.'},
+  {y:2024, w:"Summer", c:"paper",     t:'<a href="#pub-modular-dcm">Modular Learning of Deep Causal Generative Models for High-dimensional Causal Inference</a> accepted at <b>ICML 2024</b>.'},
+  {y:2024, w:"Summer", c:"industry",  t:'Joined <b>Genentech</b> (Braid) as a Causal ML Intern.'},
+  {y:2024, w:"Summer", c:"talk",      t:'Talk at Braid, Genentech.'},
+  {y:2023, w:"Spring", c:"paper",     t:'<a href="#pub-id4ip">Finding Invariant Predictors Efficiently via Causal Structure</a> accepted at <b>UAI 2023</b>.'},
+  {y:2023, w:"Spring", c:"paper",     t:'<a href="#pub-whatifgan">Towards Modular Learning of Deep Causal Generative Models</a> accepted for poster presentation at the SCIS 2023 and SPIGM 2023 workshops at ICML.'},
+  {y:2023, w:"Spring", c:"honor",     t:'Recognized as a <b>Top Reviewer</b> at UAI 2023.'}
+];
+const NEWS_DEFAULT_YEARS = 2; // years shown before "Show older news"
+
+const THEMES = [
+  {id:"rca",  color:"var(--c-rca)",  label:"Root cause analysis",              about:"Locating the faulty mechanism behind anomalies in complex systems."},
+  {id:"dec",  color:"var(--c-dec)",  label:"Decision making under uncertainty", about:"When data can, and cannot, identify the best action."},
+  {id:"dcm",  color:"var(--c-dcm)",  label:"Deep causal generative models",    about:"Causal inference over high-dimensional data such as images."},
+  {id:"disc", color:"var(--c-disc)", label:"Causal discovery and invariance",  about:"Learning causal structure and invariant predictors."},
+  {id:"opt",  color:"var(--c-opt)",  label:"Distributed optimization",         about:"Earlier work on distributed constraint optimization."}
+];
+
+const ME = "Md Musfiqur Rahman";
+// img: optional teaser figure, e.g. "assets/img/papers/rca-dcm.png" (shown in place of the venue tile).
+const PUBS = [
+  {id:"rca-dcm", theme:"rca", short:"RCA-DCM", abbr:"ICLR", year:2027, type:"conference",
+   title:"Beyond Conditional Independence: Root Cause Analysis with Deep Causal Models",
+   authors:[ME,"Kenneth Lee","Ziwei Jiang","Padmaja Jonnalagedda","Ruocheng Guo","Murat Kocaoglu"],
+   venue:"International Conference on Learning Representations",
+   tldr:"First root cause analysis method that handles unobserved confounders with only partial graphical knowledge, by connecting root cause detection to violations of the instrumental conditions.",
+   links:{PDF:"https://arxiv.org/pdf/2609.36771", Code:"https://github.com/Musfiqshohan/RCA-DCM"},
+   bib:{type:"inproceedings", key:"rahman2027beyond", booktitle:"International Conference on Learning Representations (ICLR)"}},
+  {id:"ua-dcm", theme:"dec", short:"UA-DCM", abbr:"ICLR", year:2027, type:"conference",
+   title:"Uncertainty-aware Causal Decision Making via Effect Bound Decomposition",
+   authors:[ME,"Ziwei Jiang","Hilaf Hasson","Murat Kocaoglu"],
+   venue:"International Conference on Learning Representations", hl:"Spotlight, EIML Workshop at ICML 2026",
+   tldr:"Decomposes causal effect bounds into structural and sample uncertainty, giving a criterion for when no amount of additional data can identify the optimal decision. In collaboration with Intuit AI Research.",
+   links:{PDF:"https://arxiv.org/pdf/2601.22736", arXiv:"https://arxiv.org/abs/2601.22736", Code:"https://github.com/Musfiqshohan/UA-DCM"},
+   bib:{type:"inproceedings", key:"rahman2027uncertainty", booktitle:"International Conference on Learning Representations (ICLR)"}},
+  {id:"fedcm", theme:"dcm", short:"FeDCM", abbr:"UAI", year:2025, type:"conference",
+   title:"FeDCM: Federated Learning of Deep Causal Generative Models",
+   authors:[ME,"Murat Kocaoglu"],
+   venue:"Conference on Uncertainty in Artificial Intelligence",
+   tldr:"Federated learning of deep causal generative models across domains whose data cannot be pooled or shared.",
+   links:{Paper:"https://proceedings.mlr.press/v286/rahman25a.html", Code:"https://github.com/Musfiqshohan/FeDCM"},
+   bib:{type:"inproceedings", key:"rahman2025fedcm", booktitle:"Proceedings of the 41st Conference on Uncertainty in Artificial Intelligence", series:"Proceedings of Machine Learning Research", volume:"286"}},
+  {id:"id-gen", theme:"dcm", short:"ID-GEN", abbr:"NeurIPS", year:2024, type:"conference",
+   title:"Conditional Generative Models are Sufficient to Sample from Any Causal Effect Estimand",
+   authors:[ME,"Matt Jordan","Murat Kocaoglu"],
+   venue:"Conference on Neural Information Processing Systems",
+   tldr:"Diffusion-based sampling from high-dimensional interventional distributions for any causal graph with latent confounders, demonstrated on MIMIC chest X-rays.",
+   links:{Paper:"https://proceedings.neurips.cc/paper_files/paper/2024/hash/8d6233829f97fe8eb3fa7d2ab774aedc-Abstract-Conference.html", Code:"https://github.com/Musfiqshohan/IDGEN", Video:"https://recorder-v3.slideslive.com/?share=96768&s=09f41687-e6b3-4daa-ab8e-e751bf277f67", Poster:"https://nips.cc/virtual/2024/poster/93180"},
+   bib:{type:"inproceedings", key:"rahman2024conditional", booktitle:"Advances in Neural Information Processing Systems", volume:"37"}},
+  {id:"modular-dcm", theme:"dcm", short:"Modular-DCM", abbr:"ICML", year:2024, type:"conference",
+   title:"Modular Learning of Deep Causal Generative Models for High-dimensional Causal Inference",
+   authors:[ME,"Murat Kocaoglu"],
+   venue:"International Conference on Machine Learning",
+   tldr:"Modular training of deep causal generative models that can reuse large pre-trained conditional generative models to sample from identifiable causal queries.",
+   links:{Paper:"https://proceedings.mlr.press/v235/rahman24a.html", arXiv:"https://arxiv.org/abs/2401.01426", Code:"https://github.com/Musfiqshohan/Modular-DCM", Video:"https://youtu.be/TvWHdvfHk2o", Poster:"https://icml.cc/virtual/2024/poster/33643"},
+   bib:{type:"inproceedings", key:"rahman2024modular", booktitle:"Proceedings of the 41st International Conference on Machine Learning", series:"Proceedings of Machine Learning Research", volume:"235", pages:"41886--41926"}},
+  {id:"whatifgan", theme:"dcm", short:"WhatIfGAN", abbr:"Workshop", year:2023, type:"workshop",
+   title:"Towards Modular Learning of Deep Causal Generative Models",
+   authors:[ME,"Murat Kocaoglu"],
+   venue:"ICML 2023 Workshops on Structured Probabilistic Inference and Generative Modeling (SPIGM) and on Spurious Correlations, Invariance, and Stability (SCIS)",
+   links:{Paper:"https://icml.cc/virtual/2023/28036"},
+   bib:{type:"inproceedings", key:"rahman2023towards", booktitle:"ICML 2023 Workshop on Structured Probabilistic Inference and Generative Modeling"}},
+  {id:"id4ip", theme:"disc", short:"ID4IP", abbr:"UAI", year:2023, type:"conference",
+   title:"Finding Invariant Predictors Efficiently via Causal Structure",
+   authors:["Kenneth Lee",ME,"Murat Kocaoglu"],
+   venue:"Conference on Uncertainty in Artificial Intelligence",
+   tldr:"A graphical characterization of the identifiability of conditional causal queries, used to find invariant predictors in polynomial time given the causal graph.",
+   links:{Paper:"https://proceedings.mlr.press/v216/lee23a.html"},
+   bib:{type:"inproceedings", key:"lee2023finding", booktitle:"Proceedings of the 39th Conference on Uncertainty in Artificial Intelligence", series:"Proceedings of Machine Learning Research", volume:"216", pages:"1196--1206"}},
+  {id:"aamas21", theme:"disc", short:"", abbr:"AAMAS", year:2021, type:"conference",
+   title:"Accelerating Recursive Partition-Based Causal Structure Learning",
+   authors:[ME,"Ayman Rasheed","Md Mosaddek Khan","Mohammad Ali Javidian","Pooyan Jamshidi","Md Mamun-Or-Rashid"],
+   venue:"International Conference on Autonomous Agents and Multiagent Systems",
+   tldr:"Reduces the number of conditional independence tests needed to detect false edges by up to 86%.",
+   links:{Paper:"https://dl.acm.org/doi/pdf/10.5555/3463952.3464072", arXiv:"https://arxiv.org/abs/2102.11545", Code:"https://github.com/Musfiqshohan/dsep-cp"},
+   bib:{type:"inproceedings", key:"rahman2021accelerating", booktitle:"Proceedings of the 20th International Conference on Autonomous Agents and MultiAgent Systems"}},
+  {id:"dcop21", theme:"opt", short:"", abbr:"Journal", year:2021, type:"journal",
+   title:"Speeding up Distributed Pseudo-tree Optimization Procedures with Cross Edge Consistency to Solve DCOPs",
+   authors:["Mashrur Rashik",ME,"Md Mosaddek Khan","Md Mamun-or-Rashid","Long Tran-Thanh","Nicholas R. Jennings"],
+   venue:"Applied Intelligence, 51(3):1733-1746",
+   tldr:"Higher parallelism and smaller messages for distributed constraint optimization, with 4% to 96% faster runtime.",
+   links:{Paper:"https://link.springer.com/article/10.1007/s10489-020-01860-8"},
+   bib:{type:"article", key:"rashik2021speeding", journal:"Applied Intelligence", volume:"51", number:"3", pages:"1733--1746", publisher:"Springer"}}
+];
+
+/* ================================================================
+   Rendering. No need to edit below this line.
+   ================================================================ */
+const $ = id => document.getElementById(id);
+
+// Avatar: fall back to initials until assets/img/avatar.jpg is added.
+const av = $("avatar");
+const toInitials = () => { const d = document.createElement("div"); d.className = "avatar initials"; d.textContent = "MR"; av.replaceWith(d); };
+av.addEventListener("error", toInitials);
+if (av.complete && !av.naturalWidth) toInitials();
+
+/* ---------- News ---------- */
+let newsCat = "all", newsAll = false;
+const years = [...new Set(NEWS.map(n => n.y))].sort((a, b) => b - a);
+
+function chip(id, label, count, color, on) {
+  return `<button type="button" class="chip" data-id="${id}" aria-pressed="${on}">${color ? `<span class="sw" style="--sw:${color}"></span>` : ""}${label}<span class="ct">${count}</span></button>`;
+}
+function drawNewsChips() {
+  $("newsChips").innerHTML = chip("all", "All", NEWS.length, "", newsCat === "all") +
+    Object.entries(NEWS_CATS).map(([k, v]) => chip(k, v.label, NEWS.filter(n => n.c === k).length, `var(--n-${k})`, newsCat === k)).join("");
+}
+function drawNews() {
+  const recent = years.slice(0, NEWS_DEFAULT_YEARS);
+  $("newsList").innerHTML = years.map(y => {
+    const items = NEWS.filter(n => n.y === y);
+    const shown = items.filter(n => newsCat === "all" || n.c === newsCat);
+    const hideYear = !shown.length || (newsCat === "all" && !newsAll && !recent.includes(y));
+    return `<div class="${hideYear ? "hide" : ""}"><div class="year">${y}</div><ul class="tl">` +
+      items.map(n => `<li class="${shown.includes(n) ? "" : "hide"}" style="--c:var(--n-${n.c})"><span class="when">${n.w}</span><span class="tag" style="--c:var(--n-${n.c})">${NEWS_CATS[n.c].label.replace(/s$/, "")}</span>${n.t}</li>`).join("") +
+      `</ul></div>`;
+  }).join("");
+  const older = NEWS.filter(n => !recent.includes(n.y)).length;
+  $("newsMore").classList.toggle("hide", newsCat !== "all" || !older);
+  $("newsMore").textContent = newsAll ? "Show less" : `Show older news (${older})`;
+}
+$("newsChips").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  newsCat = b.dataset.id; drawNewsChips(); drawNews();
+});
+$("newsMore").addEventListener("click", () => { newsAll = !newsAll; drawNews(); });
+
+/* ---------- Publications ---------- */
+let pubTheme = "all", pubMode = "topic";
+const themeOf = id => THEMES.find(t => t.id === id);
+
+function bibtex(p) {
+  const names = p.authors.map(a => { const s = a.trim().split(/\s+/); const last = s.pop(); return `${last}, ${s.join(" ")}`; }).join(" and ");
+  const f = {title: p.title, author: names, ...Object.fromEntries(Object.entries(p.bib).filter(([k]) => !["type", "key"].includes(k))), year: String(p.year)};
+  return `@${p.bib.type}{${p.bib.key},\n` + Object.entries(f).map(([k, v]) => `  ${k}={${v}}`).join(",\n") + `\n}`;
+}
+function pubHTML(p) {
+  const t = themeOf(p.theme);
+  const authors = p.authors.map(a => a === ME ? `<b>${a}</b>` : a).join(", ");
+  const venue = p.type === "journal" || p.type === "workshop" ? `${p.venue}, ${p.year}` : `${p.venue} <b>(${p.abbr})</b>, ${p.year}`;
+  const tile = p.img
+    ? `<div class="tile has-img" style="--c:${t.color}"><img src="${p.img}" alt=""><span class="badge">${p.abbr} ${p.year}</span></div>`
+    : `<div class="tile" style="--c:${t.color}"><span class="v">${p.abbr}</span><span class="y">${p.year}</span>${p.short ? `<span class="s">${p.short}</span>` : ""}</div>`;
+  const first = Object.values(p.links)[0];
+  return `<article class="pub" id="pub-${p.id}">${tile}<div>
+    <div class="ptitle"><a href="${first}">${p.title}</a></div>
+    <div class="authors">${authors}</div>
+    <div class="venue">${venue}</div>
+    ${p.hl ? `<div class="hl">${p.hl}</div>` : ""}
+    ${p.tldr ? `<div class="tldr">${p.tldr}</div>` : ""}
+    <div class="links">${Object.entries(p.links).map(([k, v]) => `<a href="${v}">${k}</a>`).join("")}<button type="button" data-bib="${p.id}" aria-expanded="false">BibTeX</button></div>
+    <pre class="bib hide" id="bib-${p.id}"><button type="button" class="copy" data-copy="${p.id}">Copy</button>${bibtex(p).replace(/&/g, "&amp;").replace(/</g, "&lt;")}</pre>
+  </div></article>`;
+}
+function drawVenues() {
+  const order = [], count = {};
+  PUBS.forEach(p => { const k = p.abbr; if (!(k in count)) { order.push(k); count[k] = 0; } count[k]++; });
+  $("venueStrip").innerHTML = `${PUBS.length} papers: ` + order.map(k => `<b>${count[k]}</b> ${k}`).join(" · ");
+}
+function drawPubChips() {
+  $("pubChips").innerHTML = chip("all", "All topics", PUBS.length, "", pubTheme === "all") +
+    THEMES.map(t => chip(t.id, t.label, PUBS.filter(p => p.theme === t.id).length, t.color, pubTheme === t.id)).join("");
+}
+function drawPubs() {
+  const list = PUBS.filter(p => pubTheme === "all" || p.theme === pubTheme);
+  let html = "";
+  if (pubMode === "topic") {
+    THEMES.forEach(t => {
+      const ps = list.filter(p => p.theme === t.id); if (!ps.length) return;
+      html += `<div class="group" style="--c:${t.color}"><h3><span class="sw"></span>${t.label}</h3><span>${t.about}</span></div>` + ps.map(pubHTML).join("");
+    });
+  } else {
+    [...new Set(list.map(p => p.year))].sort((a, b) => b - a).forEach(y => {
+      html += `<div class="group"><h3>${y}</h3></div>` + list.filter(p => p.year === y).map(pubHTML).join("");
+    });
+  }
+  $("pubList").innerHTML = html;
+}
+$("pubChips").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  pubTheme = b.dataset.id; drawPubChips(); drawPubs();
+});
+const setMode = m => { pubMode = m; $("byTopic").setAttribute("aria-pressed", m === "topic"); $("byYear").setAttribute("aria-pressed", m === "year"); drawPubs(); };
+$("byTopic").addEventListener("click", () => setMode("topic"));
+$("byYear").addEventListener("click", () => setMode("year"));
+$("pubList").addEventListener("click", async e => {
+  const b = e.target.closest("[data-bib]");
+  if (b) { const pre = $("bib-" + b.dataset.bib); const open = pre.classList.toggle("hide") === false; b.setAttribute("aria-expanded", open); return; }
+  const c = e.target.closest("[data-copy]");
+  if (c) {
+    const p = PUBS.find(x => x.id === c.dataset.copy);
+    try { await navigator.clipboard.writeText(bibtex(p)); c.textContent = "Copied"; }
+    catch (err) { c.textContent = "Select and copy"; }
+    setTimeout(() => { c.textContent = "Copy"; }, 1600);
+  }
+});
+
+// Links from News to a paper: make sure the paper is visible first.
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#pub-"]'); if (!a) return;
+  if (pubTheme !== "all") { pubTheme = "all"; drawPubChips(); drawPubs(); }
+});
+
+// Highlight the current section in the tab bar, and keep that tab in view on narrow screens.
+const tabLinks = [...document.querySelectorAll("#tabs a")];
+const sections = [...document.querySelectorAll("main section")];
+let spyQueued = false, lastTab = null, lockUntil = 0;
+$("tabs").addEventListener("click", e => {
+  const a = e.target.closest("a"); if (!a) return;
+  lockUntil = Date.now() + 1000;
+  tabLinks.forEach(l => l.classList.toggle("on", l === a));
+});
+const spy = () => {
+  spyQueued = false;
+  if (Date.now() < lockUntil) return;
+  const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+  let cur = sections[0];
+  sections.forEach(s => { if (s.getBoundingClientRect().top <= innerHeight * 0.35) cur = s; });
+  if (atEnd) cur = sections[sections.length - 1];
+  let active = null;
+  tabLinks.forEach(l => { const on = l.getAttribute("href") === "#" + cur.id; l.classList.toggle("on", on); if (on) active = l; });
+  if (active && active !== lastTab) {
+    lastTab = active;
+    const bar = $("tabs");
+    bar.scrollTo({left: active.offsetLeft - (bar.clientWidth - active.offsetWidth) / 2, behavior: "smooth"});
+  }
+};
+addEventListener("scroll", () => { if (!spyQueued) { spyQueued = true; requestAnimationFrame(spy); } }, {passive: true});
+addEventListener("resize", spy);
+
+drawNewsChips(); drawNews(); drawVenues(); drawPubChips(); drawPubs(); spy();
+}
+</script>
+</body>
+</html>

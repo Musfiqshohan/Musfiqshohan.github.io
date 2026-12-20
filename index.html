@@ -79,9 +79,12 @@ aside h1{font-weight:500;color:var(--head);font-size:1.75rem;margin:0 0 6px;line
 main{padding:40px 0 64px}
 #about h2{margin-top:16px}
 .note{border-left:3px solid var(--head);background:var(--chip);padding:10px 14px;margin:14px 0 0;border-radius:0 6px 6px 0}
-.interests{padding-left:0;list-style:none;margin:.4rem 0 0}
-.interests li{position:relative;padding-left:20px;margin:4px 0}
-.interests li::before{content:"";position:absolute;left:2px;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--dot)}
+.interests{margin:.4rem 0 0;padding-left:1.5em}
+.interests li{margin:0 0 10px;padding-left:4px}
+.interests li::marker{color:var(--head);font-weight:600}
+.topic{display:inline-flex;align-items:center;gap:7px;margin-right:4px;padding:0 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 40%,transparent);background:color-mix(in srgb,var(--c) 9%,var(--bg));color:light-dark(var(--c),color-mix(in srgb,var(--c) 50%,white));font-weight:600;font-size:.97rem;line-height:1.6;vertical-align:1px}
+.topic .sw{width:9px;height:9px;border-radius:2px;background:var(--c)}
+.topic:hover{text-decoration:none;border-color:var(--c)}
 </style>
 <section id="about">
   <h2>About Me</h2>
@@ -91,12 +94,11 @@ main{padding:40px 0 64px}
   <p class="note"><b>I am on the job market</b> for full-time Research Scientist and Applied Scientist roles, graduating in early spring 2027. My CV is <a href="http://tinyurl.com/md-causal">here</a>.</p>
 
   <h2>Research Interests</h2>
-  <p>My research develops deep causal generative models that answer causal queries over high-dimensional data such as images, and uses them for causal effect estimation, decision making under uncertainty and root cause analysis. My current focus is root cause analysis for failures in multi-agent LLM systems.</p>
-  <ul class="interests">
-    <li style="--dot:var(--c-dcm)"><b>Deep causal generative models:</b> causal and counterfactual inference over high-dimensional data with diffusion models, GANs and pre-trained generative models.</li>
-    <li style="--dot:var(--c-rca)"><b>Root cause analysis:</b> locating faulty mechanisms in complex systems under unobserved confounding, and failure attribution in multi-agent LLM systems.</li>
-    <li style="--dot:var(--c-dec)"><b>Decision making under uncertainty:</b> causal effect bounds, partial identification and when more data can change the best decision.</li>
-  </ul>
+  <ol class="interests">
+    <li><a class="topic" href="#publications" data-topic="dcm" style="--c:var(--c-dcm)"><span class="sw"></span>Deep causal generative models</a> Deep generative models (diffusion models, GANs) that sample from interventional and counterfactual distributions over high-dimensional data such as images under latent confounding, with modular training that reuses pre-trained models.</li>
+    <li><a class="topic" href="#publications" data-topic="rca" style="--c:var(--c-rca)"><span class="sw"></span>Root cause analysis</a> Locating the faulty mechanism behind an anomaly under unobserved confounding and partial knowledge of the causal graph. Current focus: error attribution and repair in multi-agent LLM systems.</li>
+    <li><a class="topic" href="#publications" data-topic="dec" style="--c:var(--c-dec)"><span class="sw"></span>Decision making under uncertainty</a> Decomposing causal effect bounds into structural uncertainty (non-identifiability) and sample uncertainty (finite data), to tell when no amount of additional data can identify the optimal decision.</li>
+  </ol>
 </section>
 
 <!-- ===================== SECTION TABS ===================== -->
@@ -470,6 +472,11 @@ $("pubList").addEventListener("click", async e => {
     setTimeout(() => { c.textContent = "Copy"; }, 1600);
   }
 });
+
+// Research-interest topics: jump to Publications filtered to that topic.
+document.querySelectorAll(".topic[data-topic]").forEach(a => a.addEventListener("click", () => {
+  pubTheme = a.dataset.topic; drawPubChips(); drawPubs();
+}));
 
 // Links from News to a paper: make sure the paper is visible first.
 document.addEventListener("click", e => {
